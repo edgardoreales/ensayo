@@ -1,9 +1,0 @@
-name: Diagnostico
-on: {push: {paths: [".github/workflows/diag.yml"]}}
-permissions: {}
-jobs:
-  d:
-    strategy: {fail-fast: false, matrix: {m: [ubuntu-latest, ubuntu-22.04, ubuntu-slim, macos-latest, windows-latest]}}
-    runs-on: "${{ matrix.m }}"
-    timeout-minutes: 2
-    steps: [{run: echo ok}]

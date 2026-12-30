@@ -43,11 +43,12 @@ details{margin-top:26px}summary{font-weight:600;font-size:18px;padding:12px 0;cu
 #palabras span{transition:opacity .15s}
 .vicky #palabras span{opacity:.62}.vicky #palabras span.ya{opacity:1}
 .vicky #palabras span.tapada:not(.ya){opacity:1;color:transparent;background:#ffffff40;border-radius:5px;-webkit-box-decoration-break:clone}
-#oigo{margin-top:auto;padding-top:20px;font-size:17px;min-height:64px}
+#oigo{padding:12px 22px;font-size:17px;min-height:70px}
+#desbloqueo{background:#fff;color:var(--vestido);font-weight:700;font-size:24px;padding:30px 18px;margin:0 18px 18px;border-radius:12px;width:calc(100% - 36px)}#desbloqueo[hidden]{display:none}#desbloqueo small{display:block;font-size:12px;font-weight:500;margin-top:8px;color:var(--traje)}
 .mandos{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid currentColor;padding-bottom:env(safe-area-inset-bottom)}
 .mandos button{padding:20px 2px;font-weight:600;font-size:17px;min-height:76px}
 .mandos button+button{border-left:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.nota{color:var(--vestido);font-family:"AvenirNextCondensed-Heavy","Avenir Next Condensed",sans-serif;font-weight:800;font-size:clamp(96px,34vw,190px);line-height:.85;margin:8px 0 14px}
+.nota{color:var(--vestido);font-family:"AvenirNextCondensed-Heavy","Avenir Next Condensed",sans-serif;font-weight:800;font-size:clamp(96px,34vw,190px);line-height:.85;margin:8px 0 14px;white-space:nowrap}
 .rep{border-top:1px solid #231f2030;padding:14px 0}
 .rep header{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:12px}
 .rep p{font-size:18px}.falta{background:var(--vestido);color:#fff;border-radius:4px;padding:0 3px}.ayud{background:var(--rosa);border-radius:4px;padding:0 3px}
@@ -58,14 +59,19 @@ details{margin-top:26px}summary{font-weight:600;font-size:18px;padding:12px 0;cu
 .cartel i{font-style:normal;color:#fff;position:absolute;left:calc(100% - 1.2em);top:1.02em;font-size:.52em;text-shadow:0 0 14px #97308a88}
 #inicio .sub{font-size:20px;font-weight:600;margin-top:9vw}#inicio .grande{font-size:26px;padding:26px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+#empezar small{display:block;font-size:17px;font-weight:600;margin-top:6px}#empezar:disabled{opacity:.75}
+.esc{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:17px 0;border-top:1px solid #231f2030;font-size:20px;font-weight:600;line-height:1.2}
+.esc span:last-child{font-family:"AvenirNextCondensed-Heavy","Avenir Next Condensed",sans-serif;font-weight:800;font-size:26px;color:var(--vestido);flex:none}.esc small{display:block;font-size:15px;font-weight:500;margin-top:3px}
+.esc.aqui{background:#fff;padding-left:12px;padding-right:12px;border-radius:10px;border-color:transparent}#lescenas{margin:18px 0 6px}
+#palabras.muylarga{font-size:clamp(23px,6.4vw,34px);line-height:1.25}
 </style></head><body data-turno="afiche">
 <section class="vista activa" id="clave"><h1>Ensayo</h1><p class="sub" id="cargando">Preparando la escena…</p>
 <form id="fclave" hidden><p class="sub">Escribe la clave que te dieron</p><input id="iclave" autocapitalize="off" autocomplete="off" aria-label="Clave" style="width:100%;padding:16px;font-size:18px;border:1px solid #231f2066;border-radius:8px"><button class="grande">Abrir</button><p id="mal" role="alert"></p></form></section>
 
-<section class="vista" id="inicio"><h1 class="cartel" id="titulo" aria-label="Tenemos que hablar"><span aria-hidden="true">Tenemos<br>hablar<i>que</i></span></h1><p class="sub">Tú eres Vicky. Dany te responde cuando terminas.</p>
+<section class="vista" id="inicio"><h1 class="cartel" id="titulo" aria-label="Tenemos que hablar"><span aria-hidden="true">Tenemos<br>hablar<i>que</i></span></h1><p class="sub">Tú eres Vicky. Te responden cuando terminas.</p>
 <div id="sinoido" class="aviso" hidden>Este navegador no puede escucharte. Ábrelo en Safari para el puntaje. Aquí puedes ensayar tocando la pantalla al terminar cada réplica.</div>
 <div id="ultimo" class="aviso" hidden></div>
-<button class="grande" id="empezar">Empezar</button>
+<button class="grande" id="empezar">Empezar<small id="cual"></small></button><button class="linea" id="elegir">Elegir otra escena</button>
 <details><summary>Opciones</summary>
 <label class="fila"><span><b>Desde</b></span><select id="desde"></select></label>
 <label class="fila"><span><b>Hasta</b></span><select id="hasta"></select></label>
@@ -74,8 +80,11 @@ details{margin-top:26px}summary{font-weight:600;font-size:18px;padding:12px 0;cu
 <label class="fila"><span><b>Soplarme si me quedo callada</b></span><select id="ayuda"><option value="4">4 segundos</option><option value="6" selected>6 segundos</option><option value="10">10 segundos</option><option value="999">Solo si la pido</option></select></label>
 <p style="font-size:15px;margin-top:16px">En tu turno también puedes decir «letra», «repetimos», «atrás», «siguiente» o «pausa». Para escucharte, el teléfono usa su propio reconocimiento de voz, que puede enviar el audio a Apple o Google.</p></details></section>
 
+<section class="vista" id="escenas"><h2>¿Qué escena ensayamos?</h2><div id="lescenas"></div><button class="linea" id="volveri">Volver</button></section>
+
 <section class="vista" id="escena"><div class="alto"><span id="cuenta"></span><button id="bpausa">Pausa</button></div>
-<div id="lienzo"><div id="quien" aria-live="polite"></div><div id="palabras"></div><div id="oigo"></div></div>
+<div id="lienzo"><div id="quien" aria-live="polite"></div><div id="palabras"></div></div><div id="oigo"></div>
+<button id="desbloqueo" hidden>Toca aquí para oír la voz<small id="codigo"></small></button>
 <div class="mandos"><button id="batras">Atrás</button><button id="bletra">Letra</button><button id="brepetir">Repetir</button><button id="bsig">Siguiente</button></div></section>
 
 <section class="vista" id="pausa"><h1>En pausa</h1><button class="grande" id="seguir">Seguir</button><button class="linea" id="verguion">Ir a otra parte de la escena</button><button class="linea" id="salir">Terminar y ver mi puntaje</button></section>
@@ -83,17 +92,26 @@ details{margin-top:26px}summary{font-weight:600;font-size:18px;padding:12px 0;cu
 <section class="vista" id="guion"><h2>¿Desde dónde seguimos?</h2><p class="sub">Toca una réplica</p><div id="lista"></div><button class="linea" id="volver">Volver</button></section>
 
 <section class="vista" id="final"><h2 id="ftit"></h2><div class="nota" id="nota"></div><p class="sub" id="fres"></p><div id="detalle"></div>
-<button class="grande" id="repasar">Repasar solo las que fallé</button><button class="linea" id="otra">Volver al inicio</button></section>
+<button class="grande" id="repasar">Repasar solo las que fallé</button><button class="linea" id="proxima">Siguiente escena</button><button class="linea" id="otra">Volver al inicio</button></section>
 <audio id="son" playsinline preload="auto"></audio>
 <script>// Compara lo que se oye con la réplica del guion. Sin red ni IA: solo alineación de palabras.
 const Motor=(()=>{
 const norm=w=>w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const partir=t=>t.split(/[\s\-–—…,.;:!?¡¿"“”]+/).map(norm).filter(Boolean);
+const U='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split(' '),
+ De=',,,treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,noventa'.split(','),Ce=',ciento,doscientos,trescientos,cuatrocientos,quinientos,seiscientos,setecientos,ochocientos,novecientos'.split(',');
+// El teléfono escribe «238» o «doscientos treinta y ocho»: se comparan siempre en palabras
+function numero(n){if(n<30)return[U[n]];if(n<100)return[De[n/10|0],...(n%10?['y',U[n%10]]:[])];if(n===100)return['cien'];if(n<1000)return[Ce[n/100|0],...(n%100?numero(n%100):[])];if(n<1e6)return[...(n<2000?[]:numero(n/1000|0)),'mil',...(n%1000?numero(n%1000):[])];return[String(n)]}
+const ORDI={1:'primera',2:'segunda',3:'tercera',4:'cuarta'};
+const partir=t=>t.replace(/for-ni-car/gi,'fornicar').split(/[\s\-–—…,.;:!?¡¿"“”]+/).flatMap(w=>{const o=/^(\d)(ra|da|ta|a|ª)$/i.exec(w);if(o&&ORDI[o[1]])return[ORDI[o[1]]];const x=norm(w);return/^\d+$/.test(x)?numero(+x):x?[x]:[]});
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]}
 // Tolera errores de oído del reconocedor en palabras largas; las cortas deben coincidir
-function igual(a,b){if(a===b)return true;const m=Math.max(a.length,b.length);return m>=4&&lev(a,b)/m<=(m>=7?.3:.25)}
+const visto=new Map();
+function igual(a,b){if(a===b)return true;const m=Math.max(a.length,b.length),lim=m>=7?.3:.25;if(m<4||Math.abs(a.length-b.length)/m>lim)return false;
+ const c=a+' '+b;let v=visto.get(c);if(v===undefined){if(visto.size>60000)visto.clear();visto.set(c,v=lev(a,b)/m<=lim)}return v}
 // parcial=true: el final del guion que aún no se ha dicho no penaliza
-function alinear(guion,oido,parcial){const n=guion.length,m=oido.length,D=[];
+let ult=null;
+function alinear(guion,oido,parcial){const c=oido.join(' ');if(ult&&ult.g===guion&&ult.c===c&&ult.p===!!parcial)return ult.r;const res=calcular(guion,oido,parcial);ult={g:guion,c,p:!!parcial,r:res};return res}
+function calcular(guion,oido,parcial){const n=guion.length,m=oido.length,D=[];
  for(let i=0;i<=n;i++){D[i]=[];for(let j=0;j<=m;j++)D[i][j]=i===0?-j*.6:j===0?-i*.5:
   Math.max(D[i-1][j-1]+(igual(guion[i-1],oido[j-1])?2:-.9),D[i-1][j]-.5,D[i][j-1]-.6)}
  let i=n,j=m;if(parcial){let b=-1e9;for(let k=0;k<=n;k++)if(D[k][m]>b+1e-9){b=D[k][m];i=k}}
@@ -114,7 +132,9 @@ function decidir(guion,oido,silencio,cfg){const n=guion.length;
  if(silencio>=cfg.ayuda)return{que:'soplar',desde:a.pos};
  return{que:'esperar',pos:a.pos}}
 // Puntaje: palabras dichas bien y sin ayuda / palabras del guion + palabras añadidas
-function puntuar(guion,oido,sopladas){const a=alinear(guion,oido,false);const solas=a.ok.filter((x,i)=>x&&!(sopladas&&sopladas.has(i))).length;
+// libres: números de una lista (1., 2.…), que se pueden decir o no
+const LIBRE=new Set(['uno','dos','tres','cuatro','cinco','primero','segundo','tercero','cuarto','quinto']);
+function puntuar(guion,oido,sopladas,lista){const b=alinear(guion,oido,false),a=lista?{...b,extra:b.extra.filter(x=>!LIBRE.has(x))}:b;const solas=a.ok.filter((x,i)=>x&&!(sopladas&&sopladas.has(i))).length;
  return{...a,solas,total:guion.length,base:guion.length+a.extra.length,pct:Math.round(100*solas/(guion.length+a.extra.length))}}
 return{norm,partir,igual,alinear,saltos,decidir,puntuar}})();
 if(typeof module!=='undefined')module.exports=Motor;
@@ -130,30 +150,53 @@ const guardado=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getIt
 
 /* ---------- abrir la escena cifrada ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function abrir(clave){const d=new Uint8Array(await(await fetch('escena03.bin')).arrayBuffer());
- const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:300000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
- ESC=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},key,d.slice(28))));
- L=ESC.lineas;for(const[n,a]of Object.entries(ESC.audio))url[n]=URL.createObjectURL(new Blob([b64(a)],{type:'audio/mpeg'}));
- L.forEach(l=>{l.ws=l.texto.split(' ');l.g=[];l.mapa=[];l.ws.forEach((w,i)=>Motor.partir(w).forEach(x=>{l.g.push(x);l.mapa.push(i)}))});prepararInicio()}
+let OBRA=[],llave,actual,carga=0;
+async function traer(f){const x=await fetch(f);if(!x.ok)throw Error('red');const d=new Uint8Array(await x.arrayBuffer());
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await llave(d.slice(0,16)),d.slice(28))))}
+async function abrir(clave){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);let k;
+ // Todos los archivos comparten la sal: la clave se calcula una sola vez
+ llave=salt=>k=k||crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
+ OBRA=await traer('obra.bin');const v=guardado('puntajes');if(v&&!guardado('p_03'))guardado('p_03',v);
+ $('sinoido').hidden=!!SR;ponerEscena(OBRA.some(e=>e.id===guardado('ultima'))?guardado('ultima'):'03')}
+// Se descarga antes de tocar Empezar: Safari exige que sonido y micrófono salgan del toque
+async function ponerEscena(id){const c=++carga;actual=OBRA.find(e=>e.id===id);guardado('ultima',id);$('empezar').disabled=true;$('cual').textContent='Preparando '+actual.titulo+'…';mostrarUltimo();ver('inicio');
+ try{const d=await traer(actual.archivo);if(c!==carga)return;Object.values(url).forEach(u=>URL.revokeObjectURL(u));url={};ESC=d;L=d.lineas;
+  for(const[n,a]of Object.entries(d.audio))url[n]=URL.createObjectURL(new Blob([b64(a)],{type:'audio/mpeg'}));
+  L.forEach(l=>{l.ws=l.texto.split(' ');l.g=[];l.mapa=[];l.lista=/(^|\s)1\. /.test(l.texto);l.ws.forEach((w,i)=>{if(!/^\d\.$/.test(w))Motor.partir(w).forEach(x=>{l.g.push(x);l.mapa.push(i)})})});
+  const op=L.map((l,i)=>`<option value="${i}">${+l.n}. ${NOM[l.quien]}: ${l.texto.slice(0,34)}</option>`).join('');$('desde').innerHTML=op;$('hasta').innerHTML=op;$('hasta').value=L.length-1;
+  $('cual').textContent=actual.titulo;$('empezar').disabled=false}
+ catch(e){console.error(e);if(c===carga){$('cual').textContent='No se pudo descargar. Toca para reintentar';$('empezar').disabled=false;L=[]}}}
+const NOM={VICKY:'Vicky',DANY:'Dany',TITO:'Tito',REBECA:'Rebeca',GPS:'GPS',TERAPEUTA:'La terapeuta','PÚBLICO':'El público'};
+function listaEscenas(){$('lescenas').innerHTML='';OBRA.forEach(e=>{const b=document.createElement('button'),a=document.createElement('span'),q=document.createElement('small'),n=document.createElement('span'),h=guardado('p_'+e.id)||[];
+ b.className='esc'+(e===actual?' aqui':'');a.textContent=e.titulo;q.textContent=e.tuyas===1?'1 réplica tuya':e.tuyas+' réplicas tuyas';a.append(q);n.textContent=h.length?h[h.length-1].pct+'\u00a0%':'';b.append(a,n);b.onclick=()=>ponerEscena(e.id);$('lescenas').append(b)});
+ ver('escenas');document.querySelector('.esc.aqui')?.scrollIntoView({block:'center'})}
+$('elegir').onclick=listaEscenas;$('volveri').onclick=()=>ver('inicio');
 (async()=>{const h=new URLSearchParams(location.hash.slice(1)).get('k');
  try{if(h){await abrir(h);return}}catch(e){console.error(e)}
  $('cargando').hidden=true;$('fclave').hidden=false})();
 $('fclave').onsubmit=async e=>{e.preventDefault();$('mal').textContent='';try{await abrir($('iclave').value.trim())}catch(e){$('mal').textContent='No se pudo abrir. Revisa la clave y la conexión.'}};
 
-function prepararInicio(){
- const op=L.map((l,i)=>`<option value="${i}">${+l.n}. ${l.quien==='VICKY'?'Vicky':'Dany'}: ${l.texto.slice(0,34)}</option>`).join('');
- $('desde').innerHTML=op;$('hasta').innerHTML=op;$('hasta').value=L.length-1;$('sinoido').hidden=!!SR;mostrarUltimo();ver('inicio')}
-function mostrarUltimo(){const h=guardado('puntajes')||[];$('ultimo').hidden=!h.length;
- if(h.length)$('ultimo').textContent='Tus últimos puntajes: '+h.slice(-5).map(x=>x.pct+' %').join(', ')}
+function mostrarUltimo(){const h=guardado('p_'+actual.id)||[];$('ultimo').hidden=!h.length;
+ if(h.length)$('ultimo').textContent='Tus últimos puntajes en esta escena: '+h.slice(-5).map(x=>x.pct+'\u00a0%').join(', ')}
 
 /* ---------- sonido ---------- */
 function audioTipo(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
-let finSon=null;
-function tocar(n){callarSon();return new Promise(r=>{let t;finSon=()=>{clearTimeout(t);finSon=null;son.onended=son.onerror=null;r()};
- if(!url[n])return finSon();son.onended=son.onerror=()=>finSon&&finSon();son.src=url[n];
- t=setTimeout(()=>finSon&&finSon(),40000);son.play().catch(()=>{if(!finSon)return;$('oigo').textContent='El teléfono bloqueó el sonido. Toca Repetir.';clearTimeout(t)})})}
-function callarSon(){son.pause();if(finSon)finSon()}
+let parar=null,ctx=null,fuente=null,falla='';
+// Un sonido corto y audible para Safari (no silenciado): así queda permitido el resto del ensayo
+const MUDO=(()=>{const n=2400,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),t=(o,x)=>[...x].forEach((c,i)=>b[o+i]=c.charCodeAt(0));t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+function abrirSonido(){audioTipo('playback');son.muted=false;son.volume=1;son.src=MUDO;son.play().catch(e=>{falla=e.name});
+ try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const x=ctx.createBufferSource();x.buffer=ctx.createBuffer(1,1,22050);x.connect(ctx.destination);x.start()}catch(e){}}
+// Tres vías: reproductor normal, WebAudio y, si Safari bloquea ambas, un botón grande
+function tocar(n){callarSon();return new Promise(ok=>{let vivo=true,reloj,ult=-1,quieto=0,intentos=0,modo='normal';falla='';
+ const fin=()=>{if(!vivo)return;vivo=false;parar=null;clearInterval(reloj);son.onended=null;$('desbloqueo').hidden=true;ok()};parar=fin;if(!url[n])return fin();
+ const normal=()=>{modo='normal';ult=-1;quieto=0;son.onended=fin;son.play().catch(e=>{if(vivo&&e.name!=='AbortError'){falla=e.name;if(modo==='normal')otra()}})};
+ const boton=()=>{modo='boton';$('desbloqueo').hidden=false;$('codigo').textContent='Sonido: '+(falla||'sin respuesta')+', '+(ctx?ctx.state:'sin contexto')};
+ async function otra(){if(modo!=='normal')return;modo='web';son.pause();try{if(!ctx)return boton();if(ctx.state!=='running')await Promise.race([ctx.resume(),espera(500)]);
+   if(!vivo)return;if(ctx.state!=='running')return boton();const b=await ctx.decodeAudioData(b64(ESC.audio[n]).buffer);if(!vivo||modo!=='web')return;fuente=ctx.createBufferSource();fuente.buffer=b;fuente.connect(ctx.destination);fuente.onended=fin;fuente.start()}catch(e){falla=e.name;if(vivo)boton()}}
+ $('desbloqueo').onclick=()=>{$('desbloqueo').hidden=true;audioTipo('playback');if(ctx)ctx.resume();intentos=0;son.src=url[n];normal()};
+ son.muted=false;son.src=url[n];normal();
+ reloj=setInterval(()=>{if(modo!=='normal')return;if(son.duration>9&&document.body.dataset.turno==='dany'){const z=$('lienzo');z.scrollTop=(z.scrollHeight-z.clientHeight)*Math.max(0,son.currentTime/son.duration*1.15-.1)}if(son.currentTime>ult+.01){ult=son.currentTime;quieto=0;return}if(++quieto<5)return;quieto=0;if(++intentos<=1)son.play().catch(()=>{});else otra()},200)})}
+function callarSon(){son.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch(e){}fuente=null}if(parar)parar()}
 
 /* ---------- oído ---------- */
 let rec=null,recVivo=false,quiero=false,base='',vivo='',ultimaVoz=0,errOido='',fallos=0;
@@ -167,44 +210,46 @@ function escuchar(){if(!SR||errOido)return;quiero=true;if(recVivo)return;audioTi
  r.onend=()=>{if(r!==rec)return;recVivo=false;base=(base+' '+vivo).trim();vivo='';if(quiero)setTimeout(()=>quiero&&!recVivo&&escuchar(),120)};
  try{r.start();recVivo=true}catch(e){recVivo=false;if(++fallos>5)errOido='No pude abrir el micrófono. Toca Siguiente al terminar cada réplica.';else setTimeout(()=>quiero&&escuchar(),300)}}
 async function dejarDeOir(){quiero=false;const t=(base+' '+vivo).trim();const r=rec;rec=null;vivo='';base=t;
- if(r&&recVivo){await Promise.race([new Promise(ok=>{r.onend=ok;try{r.abort()}catch(e){ok()}}),espera(500)]);recVivo=false}}
+ if(r&&recVivo){await Promise.race([new Promise(ok=>{r.onend=ok;try{r.abort()}catch(e){ok()}}),espera(700)]);recVivo=false;await espera(180)}}
 const ORD={letra:'letra',repetimos:'repetir',repetir:'repetir',atras:'atras',siguiente:'siguiente',pausa:'pausa'};
 
 /* ---------- ensayo ---------- */
 let sopladas,reintento,ayudas,seguidas=0,ultimoOido='',pedido=null,despierto=null;
 async function noDormir(){try{despierto=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(estado==='ensayo')pausar()}else if(estado==='ensayo')noDormir()});
-$('empezar').onclick=()=>{let a=+$('desde').value,b=+$('hasta').value;if(b<a)[a,b]=[b,a];arrancar(L.slice(a,b+1).map((_,i)=>a+i))};
+$('empezar').onclick=()=>{if(!L.length)return ponerEscena(actual.id);let a=+$('desde').value,b=+$('hasta').value;if(b<a)[a,b]=[b,a];arrancar(L.slice(a,b+1).map((_,i)=>a+i))};
 function arrancar(c){cola=c;k=0;res={};errOido='';fallos=0;CFG.ayuda=+$('ayuda').value;estado='ensayo';noDormir();ver('escena');turno('dany');$('quien').textContent=$('palabras').textContent=$('cuenta').textContent=$('oigo').textContent='';
  // Safari exige que el primer sonido y el primer micrófono salgan de un toque
- son.src=url[Object.keys(url)[0]];son.muted=true;son.play().then(()=>{son.pause();son.muted=false}).catch(()=>{son.muted=false});
+ abrirSonido();
  if(SR){base=vivo='';escuchar()}setTimeout(()=>ir(0),700)}
-function pintar(l,oc){const p=$('palabras');p.innerHTML='';p.className=l.texto.length>110?'larga':'';
+function pintar(l,oc){const p=$('palabras');p.innerHTML='';p.className=l.texto.length>420?'muylarga':l.texto.length>110?'larga':'';
  l.ws.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;if(oc)s.className='tapada';p.append(s,' ')});$('lienzo').scrollTop=0}
 async function ir(n){const f=++ficha;callarSon();pedido=null;await dejarDeOir();if(f!==ficha)return;
  if(n>=cola.length)return terminar();k=Math.max(0,n);const l=L[cola[k]];
  $('cuenta').textContent=`${k+1} de ${cola.length}`;$('oigo').textContent='';
- if(l.quien!=='VICKY'){turno('dany');$('quien').textContent='Dany';pintar(l);audioTipo('playback');await tocar(l.n);if(f===ficha)ir(k+1);return}
+ if(l.quien!=='VICKY'){turno('dany');$('quien').textContent=NOM[l.quien];pintar(l);audioTipo('playback');await tocar(l.n);if(f===ficha)ir(k+1);return}
  sopladas=new Set();ayudas=0;seguidas=0;reintento=false;await turnoVicky(l,f)}
-async function turnoVicky(l,f){turno('vicky');$('quien').textContent='Tu turno';pintar(l,$('oculta').checked);base=vivo='';ultimaVoz=performance.now();escuchar();
- const sp=[...$('palabras').children];let piso=0;
+async function turnoVicky(l,f){turno('vicky');$('quien').textContent=l.junto?'Tu turno, a la vez que Dany':'Tu turno';pintar(l,$('oculta').checked);base=vivo='';ultimaVoz=performance.now();escuchar();
+ const sp=[...$('palabras').children];let piso=0,antes=null;
  while(f===ficha){await espera(120);if(f!==ficha)return;
   if(!SR||errOido){$('oigo').textContent=errOido||'Toca Siguiente cuando termines tu réplica.';if(pedido==='letra'){pedido=null;await soplar(l,piso,f);piso=Math.min(l.g.length,[...sopladas].reduce((a,b)=>Math.max(a,b+1),piso))}continue}
   let o=Motor.partir(base+' '+vivo);const sil=(performance.now()-ultimaVoz)/1000,ult=o[o.length-1];
   if(ult&&ORD[ult]&&!l.g.includes(ult)&&sil>.5){o.pop();const q=ORD[ult];await dejarDeOir();if(f!==ficha)return;base=o.join(' ');vivo='';
    if(q==='letra')pedido='letra';else if(q==='repetir')return ir(k);else if(q==='atras')return ir(anterior());else if(q==='siguiente')return cerrar(l,o,f);else return pausar()}
-  const a=Motor.alinear(l.g,o,true);l.mapa.forEach((w,i)=>{if(a.ok[i])sp[w].classList.add('ya')});
+  const a=Motor.alinear(l.g,o,true);if(a!==antes){antes=a;l.mapa.forEach((w,i)=>{if(a.ok[i])sp[w].classList.add('ya')});seguir(sp[l.mapa[Math.min(a.pos,l.g.length-1)]])}
   $('oigo').textContent=o.length?'Te oí: '+(base+' '+vivo).trim().split(' ').slice(-12).join(' '):'Te escucho';
   const d=Motor.decidir(l.g,o,sil,CFG);
   if(pedido==='letra'||d.que==='soplar'){const oi=o.join(' ');seguidas=pedido||oi!==ultimoOido?1:seguidas+1;ultimoOido=oi;if(seguidas>3){seguidas=0;return pausar()}pedido=null;const r=await soplar(l,Math.max(d.desde??a.pos,piso),f);if(f!==ficha)return;piso=r;continue}
   if(d.que==='fin')return cerrar(l,o,f)}}
+// En los monólogos la letra avanza con ella
+function seguir(e){const z=$('lienzo');if(!e||z.scrollHeight<=z.clientHeight)return;const y=e.offsetTop-z.offsetTop-z.clientHeight*.4;if(Math.abs(y-z.scrollTop)>z.clientHeight*.1)z.scrollTop=y}
 // El apuntador dice el siguiente trozo desde la palabra donde va
 async function soplar(l,desde,f){if(desde>=l.g.length)desde=0;const w=l.mapa[desde],j=l.trozos.findIndex(t=>w>=t[0]&&w<t[1]);
  await dejarDeOir();if(f!==ficha)return desde;turno('apuntador');$('quien').textContent='Apuntador';const sp=[...$('palabras').children];
  let hasta=desde;l.mapa.forEach((x,i)=>{if(x>=l.trozos[j][0]&&x<l.trozos[j][1]){if(i>=desde)sopladas.add(i);hasta=i;sp[x].classList.add('ya')}});ayudas++;
  $('oigo').textContent=l.ws.slice(...l.trozos[j]).join(' ');audioTipo('playback');await tocar(`a${l.n}_${j}`);if(f!==ficha)return desde;
- turno('vicky');$('quien').textContent='Tu turno';ultimaVoz=performance.now();escuchar();return desde}
-async function cerrar(l,o,f){await dejarDeOir();if(f!==ficha)return;const p=Motor.puntuar(l.g,o,sopladas);
+ turno('vicky');$('quien').textContent=l.junto?'Tu turno, a la vez que Dany':'Tu turno';ultimaVoz=performance.now();escuchar();return desde}
+async function cerrar(l,o,f){await dejarDeOir();if(f!==ficha)return;const p=Motor.puntuar(l.g,o,sopladas,l.lista);
  // Cuenta el primer intento; los reintentos sirven para corregir, no para subir la nota
  if(!reintento)res[l.n]={i:cola[k],oido:o.length>0,...p,sopladas:[...sopladas],ayudas,texto:o.join(' ')};
  const s=Motor.saltos(p.ok,3);
@@ -223,7 +268,7 @@ $('bsig').onclick=()=>{activo();const l=L[cola[k]];if(l.quien==='VICKY'&&['vicky
 async function cerrarTocado(l,f){await espera(350);await cerrar(l,Motor.partir(base+' '+vivo),f)}
 $('salir').onclick=async()=>{++ficha;callarSon();await dejarDeOir();terminar()};
 $('verguion').onclick=()=>{$('lista').innerHTML='';L.forEach((l,i)=>{const b=document.createElement('button');b.className='li'+(l.quien==='VICKY'?' vk':'')+(i===cola[k]?' aqui':'');
- const q=document.createElement('b');q.textContent=l.quien==='VICKY'?'Vicky':'Dany';b.append(q,l.texto);
+ const q=document.createElement('b');q.textContent=NOM[l.quien];b.append(q,l.texto);
  b.onclick=()=>{let n=cola.indexOf(i);if(n<0){cola=L.slice(i).map((_,j)=>i+j);n=0}estado='ensayo';ver('escena');ir(n)};$('lista').append(b)});
  ver('guion');document.querySelector('.aqui')?.scrollIntoView({block:'center'})};
 $('volver').onclick=()=>ver('pausa');
@@ -232,16 +277,16 @@ $('volver').onclick=()=>ver('pausa');
 function terminar(){estado='fuera';turno(null);try{despierto&&despierto.release()}catch(e){}
  const r=Object.values(res).filter(x=>x.oido).sort((a,b)=>a.i-b.i);if(!Object.keys(res).length){mostrarUltimo();return ver('inicio')}
  const T=r.reduce((s,x)=>s+x.base,0),B=r.reduce((s,x)=>s+x.solas,0),pct=T?Math.round(100*B/T):null,mal=r.filter(x=>x.pct<90),ay=r.reduce((s,x)=>s+x.ayudas,0);
- $('nota').textContent=pct===null?'—':pct+' %';$('ftit').textContent=pct===null?'No pude escucharte':'Seguiste el guion';
- $('fres').textContent=pct===null?'Ensayaste sin micrófono, así que no hay puntaje.':`${r.length-mal.length} de ${r.length} réplicas bien. ${ay?`Te soplé ${ay} ${ay===1?'vez':'veces'}.`:'Sin ayuda del apuntador.'} El teléfono puede oír mal alguna palabra.`;
- if(pct!==null){const h=guardado('puntajes')||[];h.push({pct,f:Date.now(),n:r.length});guardado('puntajes',h.slice(-30))}
+ $('nota').textContent=pct===null?'—':pct+'\u202f%';$('ftit').textContent=pct===null?'No pude escucharte':'Seguiste el guion';
+ $('fres').textContent=pct===null?'Ensayaste sin micrófono, así que no hay puntaje.':`Réplicas bien: ${r.length-mal.length} de ${r.length}. ${ay?`Te soplé ${ay} ${ay===1?'vez':'veces'}.`:'Sin ayuda del apuntador.'} El teléfono puede oír mal alguna palabra.`;
+ if(pct!==null){const h=guardado('p_'+actual.id)||[];h.push({pct,f:Date.now(),n:r.length});guardado('p_'+actual.id,h.slice(-30))}
  $('detalle').innerHTML='';mal.forEach(x=>{const l=L[x.i],d=document.createElement('div');d.className='rep';const h=document.createElement('header');
   const h1=document.createElement('span'),h2=document.createElement('span');h1.textContent='Réplica '+(+l.n);h2.textContent=x.pct+' %';h.append(h1,h2);const p=document.createElement('p');
   l.ws.forEach((w,i)=>{const g=l.mapa.map((m,j)=>m===i?j:-1).filter(j=>j>=0),s=document.createElement('span');s.textContent=w;
    if(g.some(j=>!x.ok[j]))s.className='falta';else if(g.some(j=>x.sopladas.includes(j)))s.className='ayud';p.append(s,' ')});
   const q=document.createElement('p');q.className='dijo';q.textContent='Te oí: '+x.texto;d.append(h,p,q);$('detalle').append(d)});
  if(mal.length){const c=document.createElement('p');c.style.cssText='font-size:15px;margin-bottom:12px';c.innerHTML='<span class="falta">Fucsia</span> es lo que faltó o cambiaste. <span class="ayud">Rosado</span> es lo que te soplé.';$('detalle').prepend(c)}
- $('repasar').hidden=!mal.length;$('repasar').onclick=()=>{const s=new Set();mal.forEach(x=>{if(x.i&&L[x.i-1].quien!=='VICKY')s.add(x.i-1);s.add(x.i)});arrancar([...s].sort((a,b)=>a-b))};ver('final');if(pct>=85)confeti()}
+ $('repasar').hidden=!mal.length;$('repasar').onclick=()=>{const s=new Set();mal.forEach(x=>{if(x.i&&L[x.i-1].quien!=='VICKY')s.add(x.i-1);s.add(x.i)});arrancar([...s].sort((a,b)=>a-b))};const sg=OBRA[OBRA.indexOf(actual)+1];$('proxima').hidden=!sg;if(sg){$('proxima').textContent='Siguiente escena: '+sg.titulo;$('proxima').onclick=()=>ponerEscena(sg.id)}ver('final');if(pct>=85)confeti()}
 function confeti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#c20f6b','#97308a','#e8004b','#f39fd2','#231f20'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='papelito';e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};--x:${Math.random()*120-60}px;animation-duration:${1.8+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;e.onanimationend=()=>e.remove();document.body.append(e)}}
 $('otra').onclick=()=>{mostrarUltimo();ver('inicio')};
 </script></body></html>
