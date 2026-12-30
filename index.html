@@ -151,7 +151,7 @@ const guardado=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getIt
 /* ---------- abrir la escena cifrada ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let OBRA=[],llave,actual,carga=0;
-async function traer(f){const x=await fetch(f);if(!x.ok)throw Error('red');const d=new Uint8Array(await x.arrayBuffer());
+async function traer(f){const x=await fetch(f,{cache:'no-cache'});if(!x.ok)throw Error('red');const d=new Uint8Array(await x.arrayBuffer());
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await llave(d.slice(0,16)),d.slice(28))))}
 async function abrir(clave){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);let k;
  // Todos los archivos comparten la sal: la clave se calcula una sola vez
